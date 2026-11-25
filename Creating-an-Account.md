@@ -1,17 +1,21 @@
-Account objects are used to hold service and various account details. Use the following snippet if you want to create an account.
+Account objects are used to hold minimal amount of account details and to simplify OTP generation.
+
+### Importing Namespace
 
 ```php
-$secret  = new Jocic\GoogleAuthenticator\Secret();
-$account = new Jocic\GoogleAuthenticator\Account("Hosting ABC", "John Doe", $secret);
+use Jocic\GoogleAuthenticator\Account;
 ```
-
-Alternatively, you can instantiate an object and set parameters later.
+### Example 1
 
 ```php
-$secret  = new Jocic\GoogleAuthenticator\Secret();
-$account = new Jocic\GoogleAuthenticator\Account();
+$account = new Account("Big Corp (Admin Section)", "john@doe.com", "RMB4AMUMDHODBYNR");
+```
+### Example 2
 
-$account->setServiceName("Hosting ABC");
-$account->setAccountName("john@doe.com");
-$account->setAccountSecret($secret);
+```php
+$account = new Account();
+
+$account->setService("Big Corp (Admin Section)");
+$account->setName("john@doe.com");
+$account->setSecret("RMB4AMUMDHODBYNR");
 ```
