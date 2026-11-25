@@ -1,10 +1,19 @@
-Validating provided 6-digit codes is extremely simple, you just need to instantiate the validator and utilize the "isCodeValid" method.
+Here is how you validate user-provided codes.
+
+### Importing Namespace
 
 ```php
-$validator = new Jocic\GoogleAuthenticator\Validator();
+use Jocic\GoogleAuthenticator\Validator;
+```
 
-if (!$validator->isCodeValid($code, $account))
-{
+### Example
+
+```php
+$validator = new Validator();
+
+if ($validator->isCodeValid($code, $user->mfa_token)) {
+    // Handle Valid Code
+} else {
     // Handle Invalid Code
 }
 ```
