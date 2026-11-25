@@ -1,16 +1,37 @@
-Generating a secret is quite a straightforward process, it is done upon instantiating an object.
+Secret is an encoded 80-bit value used for time-based one-time password (TOTP) generation.
 
-**Note:** Secret is an encoded 80-bit value used for one-time password generation. It should ideally be unique for each account so you perform an appropriate check before assigning it.
+It should ideally be unique for every user in your DB so you should perform an appropriate checks before assigning it.
+
+### Importing Namespace
 
 ```php
-$secret = new Jocic\GoogleAuthenticator\Secret();
+use Jocic\GoogleAuthenticator\Secret;
+```
+
+### Getting Value
+
+```php
+$secret = new Secret();
 
 echo $secret->getValue();
 ```
 
-And if you are not satisfied with the returned value, you can simply generate a new one.
+### Setting Value
 
 ```php
-$newSecret = $secret->generateValue();
+$secret = new Secret();
 
-$secret->setValue($newSecret);
+$secret->setValue($user->mfa_token);
+```
+
+### Regenerating Value
+
+```php
+$secret = new Secret();
+
+$value_1 = $secret->generateValue(Secret::METHOD_BASE);
+$value_2 = $secret->generateValue(Secret::METHOD_NUMERICAL);
+$value_3 = $secret->generateValue(Secret::METHOD_BINARY);
+
+$secret->setValue($value_1);
+```
