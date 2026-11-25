@@ -12,7 +12,7 @@ Reference the examples below if you ever need to run them.
 bash ./scripts/composer.sh install
 ```
 
-### Example
+### Running Unit Tests
 
 ```bash
 bash ./scripts/phpunit.sh --testsuite essentials
