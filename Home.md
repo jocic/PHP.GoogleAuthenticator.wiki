@@ -6,4 +6,4 @@ Welcome to the official Wiki of the **Google Authenticator** project!
 
 ![Project Image](https://raw.githubusercontent.com/jocic/PHP.GoogleAuthenticator/master/images/project-image-small.png)
 
-Google Authenticator is a mini PHP library for implementing Multi-Factor Authentication by utilizing Google's Authenticator App.
+Google Authenticator is a mini PHP library for implementing Multi-Factor Authentication.
