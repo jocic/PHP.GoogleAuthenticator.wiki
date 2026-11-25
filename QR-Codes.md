@@ -1,30 +1,49 @@
-Currently, you can only generate QR code remotely by utilizing Google's API. Upcoming version will change that, but until that happens, use the following snippet.
+QR Code generation was changed in the `1.1.0` version and is now done through the `QrCode` wrapper that utilizes one of many available encoders.
+
+### Importing Namespace
 
 ```php
-$qr = new Jocic\GoogleAuthenticator\Qr\Remote\GoogleQr(200, "/my/storage/directory");
+use Jocic\GoogleAuthenticator\Secret;
+use Jocic\GoogleAuthenticator\Account;
+use Jocic\GoogleAuthenticator\Encoder;
+use Jocic\GoogleAuthenticator\QrCode;
 
-$qrAbsoluteLocation = $qr->getFileLocation($account);
-$qrRelativeLocation = $qr->getFilename($account);
-
-$encodedValue = $qr->getEncodedValue($account);
-
-$qrUrl = $qr->getUrl($account); // Possible Without Storage Location
+use Jocic\GoogleAuthenticator\Encoders\Go;
 ```
 
-You can, of course, always just instantiate an object and set parameters later.
+### Creating a Test Account
 
 ```php
-$qr = new Jocic\GoogleAuthenticator\Qr\Remote\GoogleQr();
+$account = new Account();
 
-$qr->setQrCodeSize(200);
-$qr->setStorageDirectory("/my/storage/directory");
-
-$qrAbsoluteLocation = $qr->getFileLocation($account);
-$qrRelativeLocation = $qr->getFilename($account);
-
-$encodedValue = $qr->getEncodedValue($account);
-
-$qrUrl = $qr->getUrl($account); // Possible Without Storage Location
+$account->setService("My Service");
+$account->setName("john@doe.com");
+$account->setSecret("RMB4AMUMDHODBYNR");
 ```
 
-QR codes are generated only once, when the location is initially requested, but you can always regenerate them if something goes wrong using the "regenerate" method. Also, keep in mind that, using the "generate" method before requesting QR code's location may improve overall performance if implemented correctly.
+### Encoder Setup
+
+```php
+$encoder = new Go();
+
+$encoder->setSize(200);
+$encoder->setMargin(10);
+$encoder->setBackgroundColor("#ffffff");
+$encoder->setForegroundColor("#000000");
+$encoder->setFormat(Encoder::FORMAT_PNG);
+$encoder->setErrorCorrection(ENCODER::ECC_LOW);
+```
+
+### QR Code Generation 
+
+```php
+$qrCode = new QrCode();
+
+$qrCode->setDirectory("/path/to/my/storage");
+$qrCode->setFilename("my-code.png");
+$qrCode->setEncoder($encoder);
+            
+if ($qrCode->generate($account)) {
+    echo $encoder->getEmbeddable();
+}
+```
