@@ -1,8 +1,8 @@
 Following unit tests are available:
 
-*   **Essentials**
-*   **Library**
-*   **Encoders**
+*   Essentials
+*   Library
+*   Encoders
 
 Reference the examples below if you ever need to run them.
 
