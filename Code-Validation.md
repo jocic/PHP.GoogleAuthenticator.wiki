@@ -11,7 +11,7 @@ use Jocic\GoogleAuthenticator\Validator;
 ```php
 $validator = new Validator();
 
-if ($validator->isCodeValid($code, $user->mfa_token)) {
+if ($validator->isValid($code, "RMB4AMUMDHODBYNR")) {
     // Handle Valid Code
 } else {
     // Handle Invalid Code
