@@ -29,9 +29,5 @@ $secret->setValue($user->mfa_token);
 ```php
 $secret = new Secret();
 
-$value_1 = $secret->generateValue(Secret::METHOD_BASE);
-$value_2 = $secret->generateValue(Secret::METHOD_NUMERICAL);
-$value_3 = $secret->generateValue(Secret::METHOD_BINARY);
-
-$secret->setValue($value_1);
+$secret->reset();
 ```
