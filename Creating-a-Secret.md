@@ -21,7 +21,7 @@ echo $secret->getValue();
 ```php
 $secret = new Secret();
 
-$secret->setValue($user->mfa_token);
+$secret->setValue("YPPMQXR6UGWBP3UI");
 ```
 
 ### Regenerating Value
