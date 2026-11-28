@@ -8,7 +8,7 @@ use Jocic\GoogleAuthenticator\Account;
 use Jocic\GoogleAuthenticator\Encoder;
 use Jocic\GoogleAuthenticator\QrCode;
 
-use Jocic\GoogleAuthenticator\Encoders\Go;
+use Jocic\GoogleAuthenticator\Encoders\Endroid;
 ```
 
 ### Creating a Test Account
@@ -24,14 +24,14 @@ $account->setSecret("RMB4AMUMDHODBYNR");
 ### Encoder Setup
 
 ```php
-$encoder = new Go();
+$encoder = new Endroid();
 
 $encoder->setSize(200);
-$encoder->setMargin(10);
+$encoder->setMargin(5);
 $encoder->setBackgroundColor("#ffffff");
 $encoder->setForegroundColor("#000000");
 $encoder->setFormat(Encoder::FORMAT_PNG);
-$encoder->setErrorCorrection(ENCODER::ECC_LOW);
+$encoder->setErrorCorrection(Encoder::ECC_LOW);
 ```
 
 ### QR Code Generation 
