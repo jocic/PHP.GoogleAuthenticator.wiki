@@ -16,6 +16,6 @@ $account = new Account("Big Corp (Admin Section)", "john@doe.com", "RMB4AMUMDHOD
 $account = new Account();
 
 $account->setService("Big Corp (Admin Section)");
-$account->setName("john@doe.com");
+$account->setIdentifier("john@doe.com");
 $account->setSecret("RMB4AMUMDHODBYNR");
 ```
