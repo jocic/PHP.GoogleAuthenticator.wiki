@@ -6,12 +6,20 @@ Here is how you validate user-provided codes.
 use Jocic\GoogleAuthenticator\Validator;
 ```
 
-### Example
+### Account Definition
+
+```php
+$account = new Account();
+
+$account->setSecret("RMB4AMUMDHODBYNR");
+```
+
+### Code Validation
 
 ```php
 $validator = new Validator();
 
-if ($validator->isValid($code, "RMB4AMUMDHODBYNR")) {
+if ($validator->isValid($code, $account)) {
     // Handle Valid Code
 } else {
     // Handle Invalid Code
