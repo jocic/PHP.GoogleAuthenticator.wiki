@@ -1,4 +1,4 @@
-QR Code generation was changed in the `1.1.0` version and is now done through the `QrCode` wrapper that utilizes one of many available encoders.
+QR Code generation was changed in the `1.1.x` version and is now done through the `QrCode` wrapper that utilizes one of many available encoders.
 
 ### Importing Namespace
 
@@ -17,7 +17,7 @@ use Jocic\GoogleAuthenticator\Encoders\Endroid;
 $account = new Account();
 
 $account->setService("My Service");
-$account->setName("john@doe.com");
+$account->setIdentifier("john@doe.com");
 $account->setSecret("RMB4AMUMDHODBYNR");
 ```
 
